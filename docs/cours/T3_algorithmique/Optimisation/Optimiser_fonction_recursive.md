@@ -88,10 +88,7 @@ Plus précisément, le coût ici est en $~\mathcal{O}(\operatorname{log_{2}}(n))
 
 ### <div class = "encadré3">Fonction récursive naïve de Fibonacci</div>
 On rappelle que la définition mathématique de la suite de Fibonacci est :
-<center>
-<span style="display:block; margin: 5px 0px 0px 0px;">
-$(f_{n}):\left\{\begin{array}{lll}} f_{0}=0\\f_{1}=1\\f_{n}=f_{n-1}+f_{n-2}\,\,\,\,\,\,\,\mbox{pour}\,\,\, n > 1\end{array}\right.$
-</span></center>
+
 $$(f_{n}) : \begin{cases} 
 f_{0} = 0 \\ 
 f_{1} = 1 \\ 
