@@ -182,8 +182,6 @@ Le résultat obtenu est le suivant :
 
 	</div>
 
-	</div>
-
 #### <div class = "encadré4">La recherche « floue »</div>
 
 Il est parfois utile de rechercher les enregistrements dans la base de données dont la valeur d'un attribut commence par telle ou telle lettre. Pour cela, on utilise l'opérateur __LIKE__ dans la clause __WHERE__. 
