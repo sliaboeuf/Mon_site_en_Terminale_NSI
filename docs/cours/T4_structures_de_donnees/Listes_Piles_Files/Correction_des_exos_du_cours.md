@@ -153,7 +153,7 @@ print(p.taille())
 ### <div class = "encadré_exo"> __Correction de l'exercice 7__ </div>
 <div class = "list1_1" markdown="1">
 
-1. En notation polonaise inversée, l’opération arithmétique : $~3 × (2 + 4)~$ sera codée $~× + 2~4~3$.
+1. En notation polonaise inversée, l’opération arithmétique : $~3 × (2 + 4)~$ sera codée $~3~2~4~+~×~$.
 2. On peut représenter ainsi l’exécution du calcul précédent :
 
 </div>
@@ -177,15 +177,15 @@ print(p.taille())
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 2</td>
-<td align="center" style="vertical-align:middle">4</td>
+<td align="center" style="vertical-align:middle">2</td>
 <td align="center" style="vertical-align:middle">Empiler l'opérande</td>
-<td align="center" style="vertical-align:middle">4<br>3</td>
+<td align="center" style="vertical-align:middle">2<br>3</td>
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 3</td>
-<td align="center" style="vertical-align:middle">2</td>
+<td align="center" style="vertical-align:middle">4</td>
 <td align="center" style="vertical-align:middle">Empiler l'opérande</td>
-<td align="center" style="vertical-align:middle">2<br>4<br>3</td>
+<td align="center" style="vertical-align:middle">4<br>2<br>3</td>
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 4</td>
@@ -239,15 +239,15 @@ print(p.taille())
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 4</td>
-<td align="center" style="vertical-align:middle">2</td>
+<td align="center" style="vertical-align:middle">10</td>
 <td align="center" style="vertical-align:middle">Empiler l'opérande</td>
-<td align="center" style="vertical-align:middle">2<br>4<br>3<br>6</td>
+<td align="center" style="vertical-align:middle">10<br>4<br>3<br>6</td>
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 5</td>
-<td align="center" style="vertical-align:middle">10</td>
+<td align="center" style="vertical-align:middle">2</td>
 <td align="center" style="vertical-align:middle">Empiler l'opérande</td>
-<td align="center" style="vertical-align:middle">10<br>2<br>4<br>3<br>6</td>
+<td align="center" style="vertical-align:middle">2<br>10<br>4<br>3<br>6</td>
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 6</td>
@@ -259,19 +259,19 @@ print(p.taille())
 <td align="center" style="vertical-align:middle">Etape 7</td>
 <td align="center" style="vertical-align:middle">-</td>
 <td align="center" style="vertical-align:middle">Soustraction</td>
-<td align="center" style="vertical-align:middle">1<br>3<br>6</td>
+<td align="center" style="vertical-align:middle">-1<br>3<br>6</td>
 </tr>
 <tr>
 <td align="center" style="vertical-align:middle">Etape 8</td>
 <td align="center" style="vertical-align:middle">×</td>
 <td align="center" style="vertical-align:middle">Multiplication</td>
-<td align="center" style="vertical-align:middle">3<br>6</td>
+<td align="center" style="vertical-align:middle">-3<br>6</td>
 </tr>
 <tr>
 <td align="center" >Etape 9</td>
 <td align="center">+</td>
 <td align="center">Addition</td>
-<td align="center">9</td>
+<td align="center">3</td>
 </tr>
 </tbody></table>
 

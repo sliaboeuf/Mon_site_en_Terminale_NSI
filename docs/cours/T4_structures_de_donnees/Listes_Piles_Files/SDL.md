@@ -439,26 +439,37 @@ class Pile:
 
 Lorsque l’on écrit usuellement des expressions algébriques, les parenthèses sont indispensables.  
 <span style="display: block; margin: 3px 0 0 0;">Elles permettent par exemple de distinguer les expressions $~1 + 2 × 3~$ et $~(1 + 2) × 3$.</span>
-<span style="display: block; margin: 3px 0 0 0;">Avec la notation préfixée (appelée aussi notation polonaise, en référence au mathématicien polonais, <a href="https://fr.wikipedia.org/wiki/Jan_%C5%81ukasiewicz" target="_blank">Jan Łukasiewic</a>), les parenthèses ne sont plus nécessaires :</span>
+<span style="display: block; margin: 3px 0 0 0;">Avec la __notation préfixée__ (appelée aussi __notation polonaise__, en référence au mathématicien polonais, <a href="https://fr.wikipedia.org/wiki/Jan_%C5%81ukasiewicz" target="_blank">Jan Łukasiewic</a>), les parenthèses ne sont plus nécessaires :</span>
 <div class = "couleur_puce17" markdown="1">
 
 * $1 + 2 × 3~$ sera noté $~+ 1 × 2 3$ 
 * $(1 + 2) × 3~$ sera noté $~× + 1 2 3$ 
 
 </div>
-Dérivée de la notation polonaise utilisée pour la première fois en 1924 par le mathématicien polonais Jan Łukasiewicz, la NPI (Notation Polonaise Inversée) a été inventée par le philosophe et informaticien australien <a href="https://en.wikipedia.org/wiki/Charles_Leonard_Hamblin" target="_blank">Charles Leonard Hamblin</a> au milieu des années 1950, pour permettre les calculs sans faire référence à une quelconque adresse mémoire.
+Dans cette écriture, les opérateurs y sont présentés __avant__ les opérandes.
+<br><br>
+Dérivée de la notation polonaise, la __NPI__ (<b>N</b>otation <b>P</b>olonaise <b>I</b>nversée), également connue sous le nom de __notation postfixée__, a été inventée par le philosophe et informaticien australien <a href="https://en.wikipedia.org/wiki/Charles_Leonard_Hamblin" target="_blank">Charles Leonard Hamblin</a> au milieu des années 1950, pour permettre les calculs sans faire référence à une quelconque adresse mémoire. Dans cette écriture, les opérateurs y sont présentés __après__ les opérandes. 
 <span style="display: block; margin: 3px 0 0 0;">À la fin des années 1960, elle a été diffusée dans le public comme interface utilisateur avec les calculatrices de bureau de Hewlett-Packard (HP-9100), puis avec la calculatrice scientifique HP-35 en 1972.</span>
+Ainsi,
+<div class = "couleur_puce17" markdown="1">
+
+* $1 + 2 × 3~$ sera noté $~1~2~3~×~+$ 
+* $(1 + 2) × 3~$ sera noté $~1~2~+~3~×$
+* $3 × (1 + 2)~$ sera noté $~3~1~2~+~×$
+* $(3 - 2) × (1 + 2)~$ sera noté $~3~2~-~1~2~+~×$
+
+</div>
 
 #### <div class = "encadré4"> __Principe__ </div>
 
 Il est possible de stocker une expression en notation polonaise inversée dans une liste.
-<span style="display: block; margin: 3px 0 0 0;">Ainsi, l'expression $~+ × - /~10~2~4~3~6~$ est stockée dans la liste `#!python ['+', '*', '-', '/', 10, 2, 4, 3, 6]`.</span>
+<span style="display: block; margin: 3px 0 0 0;">Ainsi, l'expression $~6~3~4~10~2~/~-~×~+~$ (qui correspond au calcul $~6 + 3 × (4 - 10/2)~$) est stockée dans la liste `#!python [6, 3, 4, 10, 2, '/', '-', '*', '+']`.</span>
 
-Pour évaluer cette expression, on utilisera une pile. On parcourt la liste de la fin vers le début : 
+Pour évaluer cette expression, on utilisera une pile. On parcourt la liste depuis le début :
 <div class = "couleur_puce18" markdown="1">
 
 * Si l'élément est un nombre, on l'empile. 
-* Si l'élément est un opérateur, on dépile ses deux opérandes et on calcule, puis on empile le résultat de ce calcul.
+* Si l'élément est un opérateur, on dépile ses deux opérandes et on calcule (en faisant attention à l'ordre des calculs, notamment s'il s'agit d'une soustraction ou d'une division), puis on empile le résultat de ce calcul.
 
 </div>
 Le résultat de l'expression est l'unique élément restant dans la pile.
@@ -468,7 +479,7 @@ Le résultat de l'expression est l'unique élément restant dans la pile.
 
     1. Soit l’opération arithmétique : $~3 × (2 + 4)$. Comment sera-t-elle codée en notation polonaise inversée ?
     2. Représenter sous la forme d’une pile l’exécution du calcul précédent.
-    3. En utilisant le principe de pile, évaluer l’expression $~+ × - / 10 2 4 3 6~$ exprimée en notation polonaise inversée. On représentera sous la forme d’un schéma l’évolution de la pile permettant de réaliser le calcul.
+    3. En utilisant le principe de pile, évaluer l’expression $~6~3~4~10~2~/~-~×~+~$ exprimée en notation polonaise inversée. On représentera sous la forme d’un schéma l’évolution de la pile permettant de réaliser le calcul.
     4. Vérifier avec le programme ci-dessous le résultat obtenu à la question précédente.
     ```python
     class Maillon :
