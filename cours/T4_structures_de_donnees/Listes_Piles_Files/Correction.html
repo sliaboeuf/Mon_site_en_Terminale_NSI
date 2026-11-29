@@ -1,0 +1,6735 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Sylvain Liaboeuf">
+      
+      
+        <link rel="canonical" href="https://sliaboeuf.github.io/Mon_site_en_Terminale_NSI/cours/T4_structures_de_donnees/Listes_Piles_Files/Correction.html">
+      
+      
+        <link rel="prev" href="Exercices.html">
+      
+      
+        <link rel="next" href="../Dictionnaires/Dictionnaire.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../images/Logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>[Protégé] Correction des exercices - Cours de Terminale NSI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    <!-- Load CDNs : Pyodide (Python in WASM), Ace (Editor) and JQuery (Terminal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js" type="text/javascript" charset="utf-8"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ext-language_tools.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.js"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.17.0/full/pyodide.asm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/js/jquery.terminal.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/jquery.terminal@2.23.0/css/jquery.terminal.min.css" rel="stylesheet">
+
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../xtra/extra.css">
+    
+      <link rel="stylesheet" href="../../../xtra/stylesheets/pyoditeur.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-0J6CVZ9WRG"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-0J6CVZ9WRG",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-0J6CVZ9WRG",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#correction-des-exercices" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Cours de Terminale NSI" class="md-header__button md-logo" aria-label="Cours de Terminale NSI" data-md-component="logo">
+      
+  <img src="../../../images/logo2.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Cours de Terminale NSI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              [Protégé] Correction des exercices
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="purple"  aria-label="Mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="purple"  aria-label="Mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  🏡 Page d'accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../T1_bases_de_donnees/sommaire.html" class="md-tabs__link">
+          
+  
+  
+  📦 T1 : Bases de données
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../T2_programmation/sommaire.html" class="md-tabs__link">
+          
+  
+  
+  💻 T2 : Programmation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../T3_algorithmique/sommaire.html" class="md-tabs__link">
+          
+  
+  
+  📝 T3 : Algorithmique
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../sommaire.html" class="md-tabs__link">
+          
+  
+  
+  📊 T4 : Structures de données
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../T5_arch_materielle/Cours.html" class="md-tabs__link">
+          
+  
+  
+  💾 T5 : Arch. matérielle
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Cours de Terminale NSI" class="md-nav__button md-logo" aria-label="Cours de Terminale NSI" data-md-component="logo">
+      
+  <img src="../../../images/logo2.png" alt="logo">
+
+    </a>
+    Cours de Terminale NSI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🏡 Page d'accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📦 T1 : Bases de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📦 T1 : Bases de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/sommaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sommaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❶ Modèle relationnel
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❶ Modèle relationnel
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Les_bases_de_donnees/Les_bases_de_donn%C3%A9es.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_2" id="__nav_2_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Les_bases_de_donnees/Exercices_sur_les_bases_de_donn%C3%A9es.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Les_bases_de_donnees/Correction_des_exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice bilan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercice bilan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Les_bases_de_donnees/Exercice_bilan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Les_bases_de_donnees/Correction_de_l%27exercice_bilan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❷ Le langage SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❷ Le langage SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Le_langage_SQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Prise_en_main_DB_Browser.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Présentation de DB Browser for SQLite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Memento_SQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memento SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_4" id="__nav_2_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Exercices_sur_le_langage_SQL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Correction_des_exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_5" id="__nav_2_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice bilan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercice bilan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Exercice_bilan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Correction_de_l%27exercice_bilan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction de l'exercice bilan
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T1_bases_de_donnees/Le_langage_SQL/Mini_projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mini-projet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    💻 T2 : Programmation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    💻 T2 : Programmation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/sommaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sommaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❶ POO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❶ POO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Poo/POO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercice
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Poo/Exercice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Poo/Correction_de_l_exercice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Poo/Mini_projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mini-projet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❷ Présentation du code. Modularité. Validation d'un programme
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❷ Présentation du code. Modularité. Validation d'un programme
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_1" id="__nav_3_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Presentation_du_code/Cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Presentation_du_code/Correction_des_exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3_2" id="__nav_3_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice bilan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercice bilan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Presentation_du_code/Mini_projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T2_programmation/Presentation_du_code/Correction_du_mini_projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📝 T3 : Algorithmique
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📝 T3 : Algorithmique
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/sommaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sommaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❶ Complexité. Variant et invariant de boucle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❶ Complexité. Variant et invariant de boucle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_1" id="__nav_4_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/complexite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/Correction%20des%20exos%20du%20cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_3" id="__nav_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/TD_Complexite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Complexit%C3%A9/Correction%20des%20exos%20du%20TP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❷ Algorithmes de tri
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❷ Algorithmes de tri
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_de_tri/tri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2" id="__nav_4_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_de_tri/exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_de_tri/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❸ Algorithmes gloutons
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❸ Algorithmes gloutons
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4_1" id="__nav_4_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_gloutons/glouton.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_gloutons/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_gloutons/voyageur.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°1 - Le voyageur de commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_gloutons/etagere.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°2 - Le problème des étagères
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algos_gloutons/organisation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°3 - Un problème d’organisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❹ Algorithme KNN
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❹ Algorithme KNN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/knn.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/croco.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°1 - Crocodiles VS Alligators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/pokemon.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°2 - Classification sur les Pokémons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5_5" id="__nav_4_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP n°3 - Les joueurs du TOP 14
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TP n°3 - Les joueurs du TOP 14
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/TOP14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Algo_KNN/correction_TOP14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❺ Diviser pour régner
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❺ Diviser pour régner
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_1" id="__nav_4_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Diviser_pour_regner/Diviser_pour_r%C3%A9gner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Diviser_pour_regner/Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction de l'exercice
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6_2" id="__nav_4_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercice
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercice
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Diviser_pour_regner/Exo_rotation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Diviser_pour_regner/Correction_exo_rotation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❻ Optimisation d'une fonction récursive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❻ Optimisation d'une fonction récursive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Optimisation/Optimiser_fonction_recursive.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Optimisation/Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❼ Vers la programmation dynamique
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❼ Vers la programmation dynamique
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Prog_dynamique/Programmation_dyn.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8_2" id="__nav_4_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Prog_dynamique/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Prog_dynamique/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❽ Recherche textuelle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❽ Recherche textuelle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Recherche_textuelle/Motifs.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T3_algorithmique/Recherche_textuelle/Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction de l'exercice
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📊 T4 : Structures de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    📊 T4 : Structures de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sommaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sommaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❶ Les listes, les piles et les files
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❶ Les listes, les piles et les files
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_1" id="__nav_5_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="SDL.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les listes, les piles et les files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_2" id="__nav_5_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="Correction.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correction-de-lexercice-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correction de l'exercice 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❷ Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❷ Les dictionnaires
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3_1" id="__nav_5_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/Dictionnaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les dictionnaires
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/Correction_des_exercices_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3_2" id="__nav_5_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/Correction_des_exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3_3" id="__nav_5_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    TP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/TP_Dictionnaire.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dictionnaires/Correction_des_exos_du_TP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❸ Les arbres
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❸ Les arbres
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_1" id="__nav_5_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Les_arbres.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les arbres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_2" id="__nav_5_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_3" id="__nav_5_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compression de données
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Compression de données
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Activite_intro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activités de découverte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Compression.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_4" id="__nav_5_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projet
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projet
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/R%C3%A9partition.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Répartition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4_4_3" id="__nav_5_4_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les différentes fonctions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_4_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les différentes fonctions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/sequenceToOccurrences%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sequenceToOccurrences()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/weightTree%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    weightTree()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/insertTreeInForest%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    insertTreeInForest()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/huffmanTree%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    huffmanTree()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/treeToCoding%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    treeToCoding()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/encode%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    encode()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/decode%28%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    decode()
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Mise%20en%20commun.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mise en commun
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Arbres/Banc_d_essai.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Banc d'essai
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ❹ Les graphes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ❹ Les graphes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5_1" id="__nav_5_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Les_graphes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les graphes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Correction_des_exos_du_cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5_2" id="__nav_5_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithme sur les graphes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithme sur les graphes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Algo_sur_les_graphes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Correction_des_exos_algo_sur_les_graphes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5_3" id="__nav_5_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Correction_des_exos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    [Protégé] Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/DM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Devoir Maison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Graphes/Mini_projet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mini-projet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    💾 T5 : Arch. matérielle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    💾 T5 : Arch. matérielle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture matérielle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture matérielle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Cours.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Exercices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Exercices.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enoncé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables locale et globale
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Variables locale et globale
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Portee_des_variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Portee_des_variables_ex.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../T5_arch_materielle/Portee_des_variables_corr_ex.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction des exercices
+  
+
+    
+  </span>
+  
+    
+  
+  
+    <span class="md-status md-status--encrypted"></span>
+  
+
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+    
+                  
+
+
+  
+  
+
+
+<div id="mkdocs-encrypted-content" style="display:none">aAoBney3rlycYzpsAvxBTA==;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</div>
+<div id="mkdocs-decrypted-content" style="display:none">
+    <form id="mkdocs-decrypt-form" class="md-content__inner md-typeset">
+        <h1>Page protégée par un mot de passe</h1>
+        <p>Contacter l'administrateur du site pour obtenir le mot de passe</p>
+        <input class="md-input" type="password" id="mkdocs-content-password" placeholder="Entrer le mdp">
+        <button class="md-button md-button--primary" id="mkdocs-decrypt-button">Valider</button>
+        <p id="mkdocs-decrypt-msg"></p>
+    </form>
+</div>
+
+<script type="text/javascript">
+var encryptcontent_id = "encryptcontent_27";
+var encryptcontent_path = "Mon_site_en_Terminale_NSI/cours/T4_structures_de_donnees/Listes_Piles_Files/Correction.html";
+var decryption_failure_message = "Mot de passe invalide !";
+var encryptcontent_keystore = ["cuWXfhuMmWFVrQjaPjtQig==;dCUyygh0hx5HUEjL9I054FEnlKfcSSEOYagVtHfIApc1QWz3QQGHNyIbGpr224m+Wm8DYSkfdlLnHZGENPDx2iwL5jr9uZIcinthbxUi2ByX+8BmSu/5PbhFL7IYyuqq;LBgR+lmh49v7FzoN80t3EA=="];
+var encryptcontent_obfuscate = 0;
+
+const encryptcontent_event = new Event("encryptcontent_event");
+var encryptcontent_done = false;
+</script>
+<script type="module">
+if (!window.hasOwnProperty("init_decryptor")) {
+    import("../../../assets/javascripts/decrypt-contents.js");
+} else {
+    init_decryptor();
+}
+</script>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Dernière mise à jour">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 novembre 2026 21:24:36 UTC">29 novembre 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+
+                
+    <script src="../../../js/ide.js"></script> 
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2020 - 2027 Sylvain Liaboeuf
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:sylvain.liaboeuf@ac-lyon.fr" target="_blank" rel="noopener" title="mail" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9l-112.4 94.3c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://lyc-hippolyte-carnot.ent.auvergnerhonealpes.fr/" target="_blank" rel="noopener" title="Lycée Carnot" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M0 192c0-35.3 28.7-64 64-64h64L255.9 12.9c18.3-16.4 46-16.4 64.2 0L448 128h64c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm224 184v88h128v-88c0-22.1-17.9-40-40-40h-48c-22.1 0-40 17.9-40 40m-112 8c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16zm16-144v-32c0-8.8-7.2-16-16-16H80c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16m368 144c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16zm16-144v-32c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16m-224 16a64 64 0 1 0 0-128 64 64 0 1 0 0 128"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.instant", "navigation.tabs", "toc.integrate", {"tabs": false}, "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../xtra/javascripts/config.js"></script>
+      
+        <script src="../../../xtra/javascripts/interpreter.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.2.1/tablesort.min.js"></script>
+      
+    
+  </body>
+</html>
