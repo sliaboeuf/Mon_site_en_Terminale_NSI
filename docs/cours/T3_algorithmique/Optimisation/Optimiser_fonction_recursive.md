@@ -90,7 +90,7 @@ Plus précisément, le coût ici est en $~\mathcal{O}(\operatorname{log_{2}}(n))
 On rappelle que la définition mathématique de la suite de Fibonacci est :
 <center>
 <span style="display:block; margin: 5px 0px 0px 0px;">
-$(f_{n}):\left\{\begin{array}{lll} f_{0}=0\\f_{1}=1\\f_{n}=f_{n-1}+f_{n-2}\,\,\,\,\,\,\,\mbox{pour}\,\,\, n > 1\end{array}\right.$
+$(f_{n}):\left\{\begin{array}{lll}} f_{0}=0\\f_{1}=1\\f_{n}=f_{n-1}+f_{n-2}\,\,\,\,\,\,\,\mbox{pour}\,\,\, n > 1\end{array}\right.$
 </span></center>
 <span style="display:block; margin: 10px 0px 0px 0px;">
 Dans le chapitre <span style="font-family: 'Trebuchet MS';font-weight: bold">Récursivité</span>, nous avons vu une écriture naïve de ce calcul :
