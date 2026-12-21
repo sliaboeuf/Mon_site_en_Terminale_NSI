@@ -379,7 +379,7 @@ Nous avons tous été confrontés à la problématique de la gestion des process
     __Les processus sont isolés par le système d’exploitation, ils ne partagent pas la même zone de la mémoire alors que les threads issus d’un même processus peuvent accéder aux variables globales du programme et occupent le même espace mémoire.__
 
 Il ne faut donc pas confondre le fichier contenant un programme (portent souvent l'extension *.exe* sous windows) et le ou les processus qu'ils engendrent quand ils sont exécutés : un programme est juste un fichier contenant une suite d'instructions alors que les processus sont des instances de ce programme ainsi que les ressources nécessaires à leur exécution (plusieurs fenêtres de firefox ouvertes en même temps).
-<span style="display: block; margin: 8px 0 0 0;">__ Ainsi, dans une même machine, il peut y avoir plusieurs instances d’exécution d’un même programme !__</span>
+<span style="display: block; margin: 8px 0 0 0;">__Ainsi, dans une même machine, il peut y avoir plusieurs instances d’exécution d’un même programme !__</span>
 
 ??? exercice {{exercice(False, prem=0)}}
     Sur les systèmes d'exploitation Windows, on peut aisément obtenir la liste des processus chargés en mémoire à l'aide du __Gestionnaire des tâches__ (++ctrl+alt+delete++).
